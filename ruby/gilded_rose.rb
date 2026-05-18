@@ -1,6 +1,12 @@
 # frozen_string_literal: true
 
 class GildedRose
+  ITEM_NAME_SULFURAS = 'Sulfuras, Hand of Ragnaros'
+  ITEM_NAME_AGED_BRIE = 'Aged Brie'
+  ITEM_NAME_BACKSTAGE_PASSES = 'Backstage passes to a TAFKAL80ETC concert'
+  ITEM_NAME_CONJURED_MANA_CAKE = 'Conjured Mana Cake'
+  ITEM_NAMES = [ITEM_NAME_SULFURAS, ITEM_NAME_AGED_BRIE, ITEM_NAME_BACKSTAGE_PASSES, ITEM_NAME_CONJURED_MANA_CAKE].freeze
+
   def initialize(items)
     @items = items
   end
@@ -8,13 +14,13 @@ class GildedRose
   def update_quality
     @items.each do |item|
       case item.name
-      when 'Sulfuras, Hand of Ragnaros'
+      when ITEM_NAME_SULFURAS
         update_quality_for_sulfuras(item)
-      when 'Aged Brie'
+      when ITEM_NAME_AGED_BRIE
         update_quality_for_aged_brie(item)
-      when 'Backstage passes to a TAFKAL80ETC concert'
+      when ITEM_NAME_BACKSTAGE_PASSES
         update_quality_for_backstage_passes(item)
-      when 'Conjured Mana Cake'
+      when ITEM_NAME_CONJURED_MANA_CAKE
         update_quality_for_conjured_mana_cake(item)
       else
         update_quality_for_other_items(item)
@@ -25,13 +31,13 @@ class GildedRose
   private
 
   def update_quality_for_sulfuras(item)
-    return unless item.name == 'Sulfuras, Hand of Ragnaros'
+    return unless item.name == ITEM_NAME_SULFURAS
 
     nil
   end
 
   def update_quality_for_aged_brie(item)
-    return unless item.name == 'Aged Brie'
+    return unless item.name == ITEM_NAME_AGED_BRIE
 
     if item.quality < 50
       item.quality = item.quality + 1
@@ -47,7 +53,7 @@ class GildedRose
   end
 
   def update_quality_for_backstage_passes(item)
-    return unless item.name == 'Backstage passes to a TAFKAL80ETC concert'
+    return unless item.name == ITEM_NAME_BACKSTAGE_PASSES
 
     if item.quality < 50
       item.quality = item.quality + 1
@@ -61,7 +67,7 @@ class GildedRose
   end
 
   def update_quality_for_other_items(item)
-    return if ['Sulfuras, Hand of Ragnaros', 'Aged Brie', 'Backstage passes to a TAFKAL80ETC concert'].include? item.name
+    return if ITEM_NAMES.include? item.name
 
     item.quality = item.quality - 1 if item.quality.positive?
     item.sell_in = item.sell_in - 1
@@ -70,7 +76,7 @@ class GildedRose
     end
   end
   def update_quality_for_conjured_mana_cake(item)
-    return unless item.name == 'Conjured Mana Cake'
+    return unless item.name == ITEM_NAME_CONJURED_MANA_CAKE
 
     item.quality = item.quality - 2 if item.quality.positive?
     item.sell_in = item.sell_in - 1
