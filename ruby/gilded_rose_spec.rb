@@ -32,7 +32,7 @@ describe GildedRose do
       'Backstage passes to a TAFKAL80ETC concert, 14, 21',
       'Backstage passes to a TAFKAL80ETC concert, 9, 50',
       'Backstage passes to a TAFKAL80ETC concert, 4, 50',
-      'Conjured Mana Cake, 2, 5'
+      'Conjured Mana Cake, 2, 4'
     ]
   end
 
@@ -47,7 +47,7 @@ describe GildedRose do
       'Backstage passes to a TAFKAL80ETC concert, 13, 22',
       'Backstage passes to a TAFKAL80ETC concert, 8, 50',
       'Backstage passes to a TAFKAL80ETC concert, 3, 50',
-      'Conjured Mana Cake, 1, 4'
+      'Conjured Mana Cake, 1, 2'
     ]
   end
 
@@ -63,7 +63,7 @@ describe GildedRose do
       'Backstage passes to a TAFKAL80ETC concert, 12, 23',
       'Backstage passes to a TAFKAL80ETC concert, 7, 50',
       'Backstage passes to a TAFKAL80ETC concert, 2, 50',
-      'Conjured Mana Cake, 0, 3'
+      'Conjured Mana Cake, 0, 0'
     ]
   end
 
@@ -79,7 +79,7 @@ describe GildedRose do
       'Backstage passes to a TAFKAL80ETC concert, 11, 24',
       'Backstage passes to a TAFKAL80ETC concert, 6, 50',
       'Backstage passes to a TAFKAL80ETC concert, 1, 50',
-      'Conjured Mana Cake, -1, 1'
+      'Conjured Mana Cake, -1, 0'
     ]
   end
 

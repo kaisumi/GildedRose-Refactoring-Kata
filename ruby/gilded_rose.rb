@@ -14,6 +14,8 @@ class GildedRose
         update_quality_for_aged_brie(item)
       when 'Backstage passes to a TAFKAL80ETC concert'
         update_quality_for_backstage_passes(item)
+      when 'Conjured Mana Cake'
+        update_quality_for_conjured_mana_cake(item)
       else
         update_quality_for_other_items(item)
       end
@@ -65,6 +67,15 @@ class GildedRose
     item.sell_in = item.sell_in - 1
     if item.sell_in.negative?
       item.quality = item.quality - 1 if item.quality.positive?
+    end
+  end
+  def update_quality_for_conjured_mana_cake(item)
+    return unless item.name == 'Conjured Mana Cake'
+
+    item.quality = item.quality - 2 if item.quality.positive?
+    item.sell_in = item.sell_in - 1
+    if item.sell_in.negative?
+      item.quality = item.quality - 2 if item.quality.positive?
     end
   end
 end
