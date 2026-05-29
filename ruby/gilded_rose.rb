@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'item_updaters'
+require_relative 'item_updater_factory'
 
 # Coordinates daily quality updates for all inventory items.
 # Item-specific rules are delegated to ItemUpdater implementations.
