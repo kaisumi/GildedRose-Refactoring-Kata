@@ -12,7 +12,7 @@ class GildedRose
 
   def update_quality
     @items.each do |item|
-      ItemUpdaterFactory.for(item).update
+      ItemUpdaterFactory.build_for(item).update
     end
   end
 end

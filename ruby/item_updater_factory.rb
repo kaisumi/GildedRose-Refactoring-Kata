@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Selects the updater that implements the quality rules for an item.
+# Builds the updater that implements the quality rules for an item.
 # Unknown item names use the normal item behavior.
 class ItemUpdaterFactory
   ITEM_NAME_SULFURAS = 'Sulfuras, Hand of Ragnaros'
@@ -15,7 +15,7 @@ class ItemUpdaterFactory
     ITEM_NAME_CONJURED_MANA_CAKE => ConjuredItemUpdater
   }.freeze
 
-  def self.for(item)
+  def self.build_for(item)
     UPDATER_BY_ITEM_NAME.fetch(item.name, NormalItemUpdater).new(item)
   end
 end
