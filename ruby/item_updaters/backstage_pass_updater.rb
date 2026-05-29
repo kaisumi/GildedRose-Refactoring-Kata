@@ -8,6 +8,6 @@ class BackstagePassUpdater < ItemUpdater
     increase_quality if item.sell_in < 11
     increase_quality if item.sell_in < 6
     decrease_sell_in
-    item.quality = 0 if expired?
+    reset_quality if expired?
   end
 end

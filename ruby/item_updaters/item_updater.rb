@@ -11,12 +11,26 @@ class ItemUpdater
   end
 
   def update
-    raise NotImplementedError
+    update_quality_before_sell_in
+    decrease_sell_in
+    update_quality_after_sell_in if expired?
   end
 
   private
 
   attr_reader :item
+
+  def update_quality_before_sell_in
+    decrease_quality(degrade_rate)
+  end
+
+  def update_quality_after_sell_in
+    decrease_quality(degrade_rate)
+  end
+
+  def degrade_rate
+    1
+  end
 
   def increase_quality
     item.quality = [item.quality + 1, MAX_QUALITY].min
@@ -28,6 +42,10 @@ class ItemUpdater
 
   def decrease_sell_in
     item.sell_in = item.sell_in - 1
+  end
+
+  def reset_quality
+    item.quality = MIN_QUALITY
   end
 
   def expired?

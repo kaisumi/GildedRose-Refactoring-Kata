@@ -8,18 +8,14 @@ class ItemUpdaterFactory
   ITEM_NAME_BACKSTAGE_PASSES = 'Backstage passes to a TAFKAL80ETC concert'
   ITEM_NAME_CONJURED_MANA_CAKE = 'Conjured Mana Cake'
 
+  UPDATER_BY_ITEM_NAME = {
+    ITEM_NAME_SULFURAS => SulfurasUpdater,
+    ITEM_NAME_AGED_BRIE => AgedBrieUpdater,
+    ITEM_NAME_BACKSTAGE_PASSES => BackstagePassUpdater,
+    ITEM_NAME_CONJURED_MANA_CAKE => ConjuredItemUpdater
+  }.freeze
+
   def self.for(item)
-    case item.name
-    when ITEM_NAME_SULFURAS
-      SulfurasUpdater.new(item)
-    when ITEM_NAME_AGED_BRIE
-      AgedBrieUpdater.new(item)
-    when ITEM_NAME_BACKSTAGE_PASSES
-      BackstagePassUpdater.new(item)
-    when ITEM_NAME_CONJURED_MANA_CAKE
-      ConjuredItemUpdater.new(item)
-    else
-      NormalItemUpdater.new(item)
-    end
+    UPDATER_BY_ITEM_NAME.fetch(item.name, NormalItemUpdater).new(item)
   end
 end
