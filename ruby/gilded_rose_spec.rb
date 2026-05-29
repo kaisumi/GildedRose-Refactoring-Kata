@@ -215,4 +215,18 @@ describe GildedRose do
 
     expect(items.first.to_s).to eq 'Conjured Mana Cake, -1, 6'
   end
+
+  it 'degrades every conjured item quality twice as fast as normal items' do
+    items = [Item.new('Conjured Sword', 3, 6)]
+    described_class.new(items).update_quality
+
+    expect(items.first.to_s).to eq 'Conjured Sword, 2, 4'
+  end
+
+  it 'degrades every conjured item quality twice as fast after the sell by date' do
+    items = [Item.new('Conjured Sword', 0, 10)]
+    described_class.new(items).update_quality
+
+    expect(items.first.to_s).to eq 'Conjured Sword, -1, 6'
+  end
 end
