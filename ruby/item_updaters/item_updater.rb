@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# Base class for item-specific quality update rules.
+# Provides shared quality bounds and sell-in helpers for concrete updaters.
 class ItemUpdater
   MAX_QUALITY = 50
   MIN_QUALITY = 0

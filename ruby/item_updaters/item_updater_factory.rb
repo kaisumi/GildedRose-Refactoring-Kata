@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# Selects the updater that implements the quality rules for an item.
+# Unknown item names use the normal item behavior.
 class ItemUpdaterFactory
   ITEM_NAME_SULFURAS = 'Sulfuras, Hand of Ragnaros'
   ITEM_NAME_AGED_BRIE = 'Aged Brie'

@@ -2,6 +2,8 @@
 
 require_relative 'item_updaters'
 
+# Coordinates daily quality updates for all inventory items.
+# Item-specific rules are delegated to ItemUpdater implementations.
 class GildedRose
   def initialize(items)
     @items = items
@@ -14,6 +16,8 @@ class GildedRose
   end
 end
 
+# Represents an inventory item from the original kata.
+# This data object intentionally stays behavior-free.
 class Item
   attr_accessor :name, :sell_in, :quality
 
