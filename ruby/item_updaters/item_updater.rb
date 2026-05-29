@@ -5,6 +5,10 @@
 class ItemUpdater
   MAX_QUALITY = 50
   MIN_QUALITY = 0
+  DAILY_SELL_IN_CHANGE = -1
+  NORMAL_QUALITY_CHANGE = -1
+  EXPIRED_NORMAL_QUALITY_CHANGE = -2
+  SELL_BY_DATE = 0
 
   def initialize(item)
     @item = item
@@ -24,11 +28,11 @@ class ItemUpdater
   end
 
   def next_sell_in
-    item.sell_in - 1
+    item.sell_in + DAILY_SELL_IN_CHANGE
   end
 
   def quality_change
-    sell_by_date_passed? ? -2 : -1
+    sell_by_date_passed? ? EXPIRED_NORMAL_QUALITY_CHANGE : NORMAL_QUALITY_CHANGE
   end
 
   def quality_within_bounds(quality)
@@ -36,6 +40,6 @@ class ItemUpdater
   end
 
   def sell_by_date_passed?
-    item.sell_in <= 0
+    item.sell_in <= SELL_BY_DATE
   end
 end
