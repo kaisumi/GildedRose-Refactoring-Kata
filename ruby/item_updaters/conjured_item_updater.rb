@@ -5,7 +5,7 @@
 class ConjuredItemUpdater < ItemUpdater
   private
 
-  def degrade_rate
-    2
+  def quality_change
+    sell_by_date_passed? ? -4 : -2
   end
 end

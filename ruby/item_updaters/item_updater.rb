@@ -11,44 +11,31 @@ class ItemUpdater
   end
 
   def update
-    update_quality_before_sell_in
-    decrease_sell_in
-    update_quality_after_sell_in if expired?
+    item.quality = next_quality
+    item.sell_in = next_sell_in
   end
 
   private
 
   attr_reader :item
 
-  def update_quality_before_sell_in
-    decrease_quality(degrade_rate)
+  def next_quality
+    quality_within_bounds(item.quality + quality_change)
   end
 
-  def update_quality_after_sell_in
-    decrease_quality(degrade_rate)
+  def next_sell_in
+    item.sell_in - 1
   end
 
-  def degrade_rate
-    1
+  def quality_change
+    sell_by_date_passed? ? -2 : -1
   end
 
-  def increase_quality
-    item.quality = [item.quality + 1, MAX_QUALITY].min
+  def quality_within_bounds(quality)
+    [[quality, MIN_QUALITY].max, MAX_QUALITY].min
   end
 
-  def decrease_quality(amount = 1)
-    item.quality = [item.quality - amount, MIN_QUALITY].max
-  end
-
-  def decrease_sell_in
-    item.sell_in = item.sell_in - 1
-  end
-
-  def reset_quality
-    item.quality = MIN_QUALITY
-  end
-
-  def expired?
-    item.sell_in.negative?
+  def sell_by_date_passed?
+    item.sell_in <= 0
   end
 end

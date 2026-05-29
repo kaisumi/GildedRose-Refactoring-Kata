@@ -180,4 +180,39 @@ describe GildedRose do
 
     expect(items.first.to_s).to eq 'Conjured Mana Cake, 2, 0'
   end
+
+  it 'degrades normal item quality twice as fast after the sell by date' do
+    items = [Item.new('foo', 0, 10)]
+    described_class.new(items).update_quality
+
+    expect(items.first.to_s).to eq 'foo, -1, 8'
+  end
+
+  it 'increases aged brie quality twice as fast after the sell by date' do
+    items = [Item.new('Aged Brie', 0, 10)]
+    described_class.new(items).update_quality
+
+    expect(items.first.to_s).to eq 'Aged Brie, -1, 12'
+  end
+
+  it 'drops backstage pass quality to zero after the sell by date' do
+    items = [Item.new('Backstage passes to a TAFKAL80ETC concert', 0, 10)]
+    described_class.new(items).update_quality
+
+    expect(items.first.to_s).to eq 'Backstage passes to a TAFKAL80ETC concert, -1, 0'
+  end
+
+  it 'does not update sulfuras sell in or quality' do
+    items = [Item.new('Sulfuras, Hand of Ragnaros', 0, 80)]
+    described_class.new(items).update_quality
+
+    expect(items.first.to_s).to eq 'Sulfuras, Hand of Ragnaros, 0, 80'
+  end
+
+  it 'degrades conjured item quality twice as fast as normal items after the sell by date' do
+    items = [Item.new('Conjured Mana Cake', 0, 10)]
+    described_class.new(items).update_quality
+
+    expect(items.first.to_s).to eq 'Conjured Mana Cake, -1, 6'
+  end
 end

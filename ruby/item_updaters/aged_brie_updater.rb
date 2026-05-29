@@ -5,11 +5,7 @@
 class AgedBrieUpdater < ItemUpdater
   private
 
-  def update_quality_before_sell_in
-    increase_quality
-  end
-
-  def update_quality_after_sell_in
-    increase_quality
+  def quality_change
+    sell_by_date_passed? ? 2 : 1
   end
 end
