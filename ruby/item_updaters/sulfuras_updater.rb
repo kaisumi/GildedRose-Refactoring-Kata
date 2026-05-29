@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
 class SulfurasUpdater < ItemUpdater
-  def update
-    nil
-  end
+  def update; end
 end

@@ -2,6 +2,7 @@
 
 class ItemUpdater
   MAX_QUALITY = 50
+  MIN_QUALITY = 0
 
   def initialize(item)
     @item = item
@@ -16,11 +17,11 @@ class ItemUpdater
   attr_reader :item
 
   def increase_quality
-    item.quality = item.quality + 1 if item.quality < MAX_QUALITY
+    item.quality = [item.quality + 1, MAX_QUALITY].min
   end
 
   def decrease_quality(amount = 1)
-    item.quality = item.quality - amount if item.quality.positive?
+    item.quality = [item.quality - amount, MIN_QUALITY].max
   end
 
   def decrease_sell_in

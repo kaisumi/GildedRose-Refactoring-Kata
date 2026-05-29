@@ -173,4 +173,11 @@ describe GildedRose do
       'Conjured Mana Cake, -7, 0'
     ]
   end
+
+  it 'does not reduce conjured item quality below zero' do
+    items = [Item.new('Conjured Mana Cake', 3, 1)]
+    described_class.new(items).update_quality
+
+    expect(items.first.to_s).to eq 'Conjured Mana Cake, 2, 0'
+  end
 end
